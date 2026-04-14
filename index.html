@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Registro FF Accounts</title>
+
+<style>
+body {
+  background: #0b1220;
+  font-family: Arial;
+  color: white;
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.container {
+  width: 400px;
+}
+
+.card {
+  background: #111827;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #333;
+}
+
+h1 {
+  text-align: center;
+}
+
+.price {
+  color: orange;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: none;
+  background: #1f2937;
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(to right, orange, red);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- PLAN -->
+  <div class="card">
+    <h1>🔥 Cuentas FF</h1>
+    <p>Sistema de Gestión de Cuentas Free Fire</p>
+
+    <h3>Plan Mensual</h3>
+    <p class="price">S/. 25</p>
+
+    <ul>
+      <li>✔ Gestión de cuentas FF</li>
+      <li>✔ Registro de ventas</li>
+      <li>✔ Control de garantías</li>
+      <li>✔ Soporte por WhatsApp</li>
+    </ul>
+  </div>
+
+  <!-- FORMULARIO -->
+  <div class="card">
+    <h3>📝 Crear Cuenta</h3>
+
+    <input type="text" id="nombre" placeholder="Nombre completo">
+    <input type="text" id="whatsapp" placeholder="WhatsApp">
+    <input type="email" id="correo" placeholder="Correo">
+    <input type="text" id="password" placeholder="Contraseña">
+
+    <button onclick="enviarWhatsApp()">
+      Registrarse · S/. 25
+    </button>
+  </div>
+
+</div>
+
+<script>
+function enviarWhatsApp() {
+  let nombre = document.getElementById("nombre").value;
+  let whatsapp = document.getElementById("whatsapp").value;
+  let correo = document.getElementById("correo").value;
+  let password = document.getElementById("password").value;
+
+  let mensaje = `¡Hola! Quiero registrarme en el sistema FF Accounts y pagar mi mensualidad. Por favor activa mi cuenta con estos datos:
+
+Nombre: ${nombre}
+WhatsApp: ${whatsapp}
+Correo: ${correo}
+Contraseña: ${password}
+
+Por favor envíame el método de pago y activa mi cuenta. ¡Gracias!`;
+
+  let url = "https://wa.me/51992867258?text=" + encodeURIComponent(mensaje);
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
